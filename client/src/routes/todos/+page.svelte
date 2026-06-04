@@ -1,17 +1,9 @@
 <script lang="ts">
     import type { PageProps } from "./$types";
-    import {
-        todos,
-        updateTodos,
-        completeTodo,
-        deleteTodo,
-    } from "$lib/stores/todoStore.svelte";
+    import { useTodoStore } from "$lib/stores/useTodoStore.svelte";
 
-    // load関数からの戻り値を受け取る
     const { data }: PageProps = $props();
-
-    // 受け取ったデータをストアにセットする
-    updateTodos(data.todos);
+    const { todos, completeTodo, deleteTodo } = useTodoStore(data.todos);
 </script>
 
 <div class="todos-page">

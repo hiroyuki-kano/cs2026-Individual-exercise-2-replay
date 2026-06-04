@@ -1,9 +1,29 @@
 <script lang="ts">
+	import { goto } from "$app/navigation";
+	import { useAuthStore } from "$lib/stores/useAuthStore.svelte";
+	import { setContext } from "svelte";
+
 	const { children } = $props();
+
+	const auth = useAuthStore();
+	setContext("auth", auth);
 </script>
 
 <div class="app">
-	<header></header>
+	<header>
+		{#if auth.loginUser.username}
+			<div>
+				<span>ログインユーザー：{auth.loginUser.username}</span>
+				<button
+					class="btn-logout"
+					onclick={() => {
+						auth.setLogout();
+						goto("/login");
+					}}>ログアウト</button
+				>
+			</div>
+		{/if}
+	</header>
 	<main>
 		{@render children()}
 	</main>
@@ -48,5 +68,15 @@
 	/* アプリ全体のすべてのボタンに対して、マウスが乗った時（hover）に少しだけ透明にする */
 	:global(button:hover) {
 		opacity: 0.9;
+	}
+
+	/* ログアウト用ボタンの背景色や文字色、余白などを調整 */
+	.btn-logout {
+		background-color: var(--secondary-color);
+		color: white;
+		border: none;
+		padding: 0.5rem 1rem;
+		border-radius: 4px;
+		cursor: pointer;
 	}
 </style>

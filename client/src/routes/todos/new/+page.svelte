@@ -6,7 +6,7 @@
     const customEnhance: SubmitFunction = () => {
         return async ({ result, update }) => {
             if (result.type === "success") {
-                goto("/todos");
+                goto("/todos", { invalidateAll: true });
                 return;
             } else if (result.type === "failure") {
                 alert(result.data?.message ?? "登録に失敗しました");
